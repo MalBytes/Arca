@@ -3,7 +3,7 @@
 
 
 /* Internal Helper Functions */
-static void insertion_sort_helper(char *start, char *end, size_t elem_size, ArcaCompare cmp, void *temp) {
+void insertion_sort_helper(char *start, char *end, size_t elem_size, ArcaCompare cmp, void *temp) {
     char *i = start + elem_size;
     while (i < end) {
         memcpy(temp, i, elem_size);
@@ -19,7 +19,7 @@ static void insertion_sort_helper(char *start, char *end, size_t elem_size, Arca
     }
 }
 
-static void introsort_helper(char *start, char *end, size_t elem_size, ArcaCompare cmp, size_t depth, void *temp) {
+void introsort_helper(char *start, char *end, size_t elem_size, ArcaCompare cmp, size_t depth, void *temp) {
     size_t count;
     
     while (true) {    
@@ -81,7 +81,7 @@ static void introsort_helper(char *start, char *end, size_t elem_size, ArcaCompa
     }
 }
 
-static void heapsort_helper(char *start, size_t count, size_t elem_size, ArcaCompare cmp, void *temp) {
+void heapsort_helper(char *start, size_t count, size_t elem_size, ArcaCompare cmp, void *temp) {
     if (count <= 1) {
         return; // No need to sort
     }
@@ -99,7 +99,7 @@ static void heapsort_helper(char *start, size_t count, size_t elem_size, ArcaCom
     }
 }
 
-static void build_heap_helper(char *start, size_t count, size_t elem_size, ArcaCompare cmp, void *temp) {
+void build_heap_helper(char *start, size_t count, size_t elem_size, ArcaCompare cmp, void *temp) {
     if (count <= 1) {
         return; // No need to build heap
     }
@@ -111,7 +111,7 @@ static void build_heap_helper(char *start, size_t count, size_t elem_size, ArcaC
     }
 }
 
-static void heap_sift_down_helper(char *start, size_t count, size_t root_index, size_t elem_size, ArcaCompare cmp, void *temp) {
+void heap_sift_down_helper(char *start, size_t count, size_t root_index, size_t elem_size, ArcaCompare cmp, void *temp) {
     /* Copy the root element to a temporary location */
     char *root = start + root_index * elem_size;
     memcpy(temp, root, elem_size);
@@ -143,13 +143,13 @@ static void heap_sift_down_helper(char *start, size_t count, size_t root_index, 
     memcpy(root, temp, elem_size);
 }
 
-static inline void swap_helper(void *a, void *b, size_t size, void *temp) {
+inline void swap_helper(void *a, void *b, size_t size, void *temp) {
     memcpy(temp, a, size);
     memcpy(a, b, size);
     memcpy(b, temp, size);
 }
 
-static inline void sort3_helper(void *a, void *b, void *c, ArcaCompare cmp, size_t size, void *temp) {
+inline void sort3_helper(void *a, void *b, void *c, ArcaCompare cmp, size_t size, void *temp) {
     if (cmp(a, b) > 0) swap_helper(a, b, size, temp);
     if (cmp(b, c) > 0) swap_helper(b, c, size, temp);
     if (cmp(a, b) > 0) swap_helper(a, b, size, temp);
