@@ -47,13 +47,33 @@ ArcaVector *arca_vector_copy(ArcaVector *vector) {
     return new_vector;
 }
 
-void arca_vector_free(ArcaVector *vector){
+ArcaVector *arca_vector_from_array(const void *array, size_t element_size, size_t array_size) {
+    if (array == NULL || element_size == 0 || array_size == 0) {
+        return NULL; // Invalid input
+    }
+
+    ArcaVector *vector = arca_vector_new(element_size, array_size);
+    if (vector == NULL) {
+        return NULL; // Return NULL if allocation fails
+    }
+
+    memcpy(vector->data, array, element_size * array_size);
+    vector->size = array_size;
+
+    return vector;
+}
+
+void arca_vector_destroy(ArcaVector *vector){
     if (vector == NULL) {
         return; // Nothing to free
     }
 
     free(vector->data);
     free(vector);
+}
+
+void *arca_vector_data(ArcaVector *vector) {
+    return vector->data;
 }
 
 size_t arca_vector_len(ArcaVector *vector) {
@@ -129,6 +149,88 @@ ArcaStatus arca_vector_set(ArcaVector *vector, size_t index, const void *element
     memcpy(dest, element, vector->elem_size);
 
     return ARCA_SUCCESS;
+}
+
+void *arca_vector_max(ArcaVector *vector, ArcaCompare cmp) {
+    if (vector == NULL || cmp == NULL || vector->size == 0) {
+        return NULL; // Invalid input or empty vector
+    }
+
+    void *max = NULL;
+    size_t elem_size = vector->elem_size;
+    char* i = (char*)vector->data;
+    char *end = i + (vector->size * elem_size);
+    while (i < end) {
+        if (max == NULL || cmp(i, max) > 0) {
+            max = i;
+        }
+        i += elem_size;
+    }
+
+    return max;
+}
+
+void *arca_vector_min(ArcaVector *vector, ArcaCompare cmp) {
+    if (vector == NULL || cmp == NULL || vector->size == 0) {
+        return NULL; // Invalid input or empty vector
+    }
+
+    void *min = NULL;
+    size_t elem_size = vector->elem_size;
+    char* i = (char*)vector->data;
+    char *end = i + (vector->size * elem_size);
+    while (i < end) {
+        if (min == NULL || cmp(i, min) < 0) {
+            min = i;
+        }
+        i += elem_size;
+    }
+
+    return min;
+}
+
+size_t arca_vector_max_index(ArcaVector *vector, ArcaCompare cmp) {
+    if (vector == NULL || cmp == NULL || vector->size == 0) {
+        return ARCA_INDEX_NOT_FOUND; // Invalid input or empty vector
+    }
+
+    void *max = NULL;
+    size_t max_index = ARCA_INDEX_NOT_FOUND, current_index = 0;
+    size_t elem_size = vector->elem_size;
+    char* i = (char*)vector->data;
+    char *end = i + (vector->size * elem_size);
+    while (i < end) {
+        if (max == NULL || cmp(i, max) > 0) {
+            max = i;
+            max_index = current_index;
+        }
+        i += elem_size;
+        current_index++;
+    }
+
+    return max_index;
+}
+
+size_t arca_vector_min_index(ArcaVector *vector, ArcaCompare cmp) {
+    if (vector == NULL || cmp == NULL || vector->size == 0) {
+        return ARCA_INDEX_NOT_FOUND; // Invalid input or empty vector
+    }
+
+    void *min = NULL;
+    size_t min_index = ARCA_INDEX_NOT_FOUND, current_index = 0;
+    size_t elem_size = vector->elem_size;
+    char* i = (char*)vector->data;
+    char *end = i + (vector->size * elem_size);
+    while (i < end) {
+        if (min == NULL || cmp(i, min) < 0) {
+            min = i;
+            min_index = current_index;
+        }
+        i += elem_size;
+        current_index++;
+    }
+
+    return min_index;
 }
 
 

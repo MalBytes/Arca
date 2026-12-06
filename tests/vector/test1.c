@@ -121,7 +121,7 @@ int main(void) {
 
         free(original);
         free(qsort_arr);
-        arca_vector_free(vec);
+        arca_vector_destroy(vec);
     }
 
     printf("\n===============================\n");
